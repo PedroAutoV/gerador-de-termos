@@ -194,14 +194,6 @@
         object-fit: contain;
     }
 
-    .doc-address {
-        margin-top: 8px;
-        font-size: 8pt;
-        line-height: 1.35;
-        letter-spacing: .2px;
-        text-transform: uppercase;
-    }
-
     .doc-title {
         text-align: center;
         font-weight: bold;
@@ -622,10 +614,6 @@
         return `
             <div class="doc-header">
                 <img class="doc-logo" src="${LOGO}" alt="Auto Vale Prevenções">
-                <div class="doc-address">
-                    END.: AV. CORONEL ANTÔNIO HONORATO VIANA, 532 &ndash; B.: GERCINO COELHO, PETROLINA &ndash; PE, CEP 56.308-000<br>
-                    CNPJ: 45.036.442/0001-26
-                </div>
             </div>`;
     }
 
@@ -638,7 +626,7 @@
             ${headerHTML()}
             <div class="doc-title">Termo de Entrega do Veículo</div>
 
-            <p>AUTO VALE CLUBE DE BENEFÍCIOS, pessoa jurídica de direito privado, com sede na Avenida Coronel Antônio Honorato Viana, 532, Gercino Coelho, na cidade de Petrolina, Estado de Pernambuco, CEP 56308-000;</p>
+            <p>AUTO VALE CLUBE DE BENEFÍCIOS, pessoa jurídica de direito privado, com sede na Avenida Coronel Antônio Honorato Viana, 532, Gercino Coelho, na cidade de Petrolina, Estado de Pernambuco, CEP 56308-000, inscrita no CNPJ sob o nº 45.036.442/0001-26;</p>
 
             <p><strong>TERCEIRO:</strong> ${nome}, inscrito no CPF/CNPJ: ${txt(d.cpf)}; residente e domiciliado no endereço: ${up(d.endereco)}; ${up(d.cidade)}.</p>
 
@@ -676,7 +664,7 @@
             ${headerHTML()}
             <div class="doc-title">Termo de Renúncia</div>
 
-            <p><strong>ASSOCIAÇÃO:</strong> AUTO VALE PREVENÇÕES CLUBE DE BENEFÍCIOS, pessoa jurídica de direito privado, com sede na Avenida Coronel Antônio Honorato Viana, 532, Gercino Coelho, na cidade de Petrolina, Estado de Pernambuco, CEP 56308-000;</p>
+            <p><strong>ASSOCIAÇÃO:</strong> AUTO VALE PREVENÇÕES CLUBE DE BENEFÍCIOS, pessoa jurídica de direito privado, com sede na Avenida Coronel Antônio Honorato Viana, 532, Gercino Coelho, na cidade de Petrolina, Estado de Pernambuco, CEP 56308-000, inscrita no CNPJ sob o nº 45.036.442/0001-26;</p>
 
             <p><strong>ASSOCIADO:</strong> ${nome}, inscrito no CPF sob o nº ${txt(d.cpf)}; residente e domiciliado em ${up(d.endereco)}; Bairro: ${up(d.bairro)}; nº ${txt(d.numero)}; ${cidade}.</p>
 
