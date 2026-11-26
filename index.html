@@ -262,70 +262,6 @@
         text-align: center;
     }
 
-    /* ---------- Importação de documento ---------- */
-
-    .dropzone {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 3px;
-        border: 2px dashed #b9cbc5;
-        border-radius: 8px;
-        padding: 18px 16px;
-        margin-bottom: 18px;
-        background: #f8fbfa;
-        cursor: pointer;
-        text-align: center;
-        transition: border-color .15s, background .15s;
-    }
-
-    .document-categories {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-        margin-bottom: 18px;
-    }
-
-    .document-categories .dropzone {
-        min-height: 124px;
-        margin-bottom: 0;
-        padding: 14px 10px;
-    }
-
-    .dropzone:hover,
-    .dropzone.dragover {
-        border-color: #27ae60;
-        background: #eefaf3;
-    }
-
-    .dropzone-icon { font-size: 22px; line-height: 1; }
-
-    .dropzone-title {
-        font-size: 14px;
-        font-weight: 700;
-        color: #2c3e50;
-    }
-
-    .dropzone-sub {
-        font-size: 12.5px;
-        color: #6b7c76;
-    }
-
-    .drop-status {
-        display: none;
-        font-size: 12.5px;
-        line-height: 1.45;
-        white-space: pre-line;
-        border-radius: 6px;
-        padding: 9px 12px;
-        margin: -8px 0 18px;
-    }
-
-    .drop-status.show { display: block; }
-    .drop-status.ok { background: #eafaf1; color: #1e7a4b; border: 1px solid #b9e6cd; }
-    .drop-status.error { background: #fdeeee; color: #a12b2b; border: 1px solid #f2c6c6; }
-
     input.filled {
         border-color: #27ae60;
         background: #f4fcf7;
@@ -335,7 +271,6 @@
         .row { flex-direction: column; gap: 0; }
         .tabs { flex-direction: column; }
         .container { padding: 22px 18px 26px; }
-        .document-categories { grid-template-columns: 1fr; }
     }
 
     @media print {
@@ -364,22 +299,6 @@
         <h1>Gerador de Termos</h1>
         <p class="subtitle">AUTO VALE PREVENÇÕES &middot; Proteção Veicular</p>
         <p class="print-hint">Ao abrir a janela de impressão, desmarque <strong>Cabeçalhos e rodapés</strong> para remover a data, o endereço da página e o número das páginas.</p>
-
-        <div class="document-categories" aria-label="Anexar documentos por categoria">
-            <div class="dropzone" data-category="veiculo" role="button" tabindex="0" aria-label="Anexar CRLV para preencher dados do veículo">
-                <span class="dropzone-icon">🚗</span>
-                <span class="dropzone-title">CRLV</span>
-                <span class="dropzone-sub">Preenche os dados do veículo</span>
-                <input type="file" accept=".pdf,.png,.jpg,.jpeg,.webp" multiple hidden>
-            </div>
-            <div class="dropzone" data-category="pessoa" role="button" tabindex="0" aria-label="Anexar CNH para preencher dados pessoais">
-                <span class="dropzone-icon">🪪</span>
-                <span class="dropzone-title">CNH</span>
-                <span class="dropzone-sub">Preenche nome e CPF</span>
-                <input type="file" accept=".pdf,.png,.jpg,.jpeg,.webp" multiple hidden>
-            </div>
-        </div>
-        <div class="drop-status" id="dropStatus" role="status"></div>
 
         <div class="tabs" role="tablist">
             <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="entrega">Entrega</button>
@@ -1692,45 +1611,6 @@
         });
 
         el.addEventListener('change', salvar);
-    });
-
-    document.querySelectorAll('.dropzone[data-category]').forEach(function (dropzone) {
-        const docInput = dropzone.querySelector('input[type="file"]');
-        const categoria = dropzone.dataset.category;
-
-        dropzone.addEventListener('click', function (event) {
-            if (event.target !== docInput) docInput.click();
-        });
-        dropzone.addEventListener('keydown', function (event) {
-            if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault();
-                docInput.click();
-            }
-        });
-
-        ['dragenter', 'dragover'].forEach(function (ev) {
-            dropzone.addEventListener(ev, function (event) {
-                event.preventDefault();
-                dropzone.classList.add('dragover');
-            });
-        });
-
-        ['dragleave', 'drop'].forEach(function (ev) {
-            dropzone.addEventListener(ev, function (event) {
-                event.preventDefault();
-                dropzone.classList.remove('dragover');
-            });
-        });
-
-        dropzone.addEventListener('drop', function (event) {
-            const arquivos = event.dataTransfer.files;
-            if (arquivos && arquivos.length) processarArquivos(arquivos, categoria);
-        });
-
-        docInput.addEventListener('change', function () {
-            if (docInput.files && docInput.files.length) processarArquivos(docInput.files, categoria);
-            docInput.value = '';
-        });
     });
 
     document.querySelectorAll('form').forEach(function (form) {

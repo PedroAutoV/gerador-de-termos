@@ -11,9 +11,6 @@ Gerador de termos em um único arquivo HTML. Funciona no navegador, sem instala�
 ## Regras de preenchimento
 
 - **Endereço**: preenchido manualmente; o comprovante de residência não é importado.
-- **CRLV**: preenche dados do veículo.
-- **CNH**: preenche dados da pessoa.
-- **Termo Word**: removido da interface; o gerador agora considera apenas os três documentos de origem acima.
 
 ## Como usar
 
@@ -22,35 +19,6 @@ Gerador de termos em um único arquivo HTML. Funciona no navegador, sem instala�
 3. Preencha os dados.
 4. Clique em **Gerar Termo (Imprimir/Salvar PDF)**.
 5. Na janela de impressão, desmarque **Cabeçalhos e rodapés** e escolha **Salvar como PDF**.
-
-## Preencher automaticamente por documentos
-
-Na parte superior da página, anexe cada documento na categoria correspondente (ou arraste os arquivos para a área correta). O gerador:
-
-- lê tudo direto no navegador;
-- deixa endereço, bairro, número e cidade para preenchimento manual;
-- usa o **CRLV** para os dados do veículo;
-- usa a **CNH** para nome e CPF;
-- destaca em verde os campos preenchidos para você conferir antes de gerar.
-
-### Formatos aceitos
-
-| Categoria | Arquivo | O que é lido |
-|---|---|---|
-| CRLV | PDF ou imagem | placa, chassi, marca/modelo, ano e cor |
-| CNH | PDF ou imagem | nome e CPF |
-
-### Exemplo de uso
-
-1. Anexe a **CNH** na categoria CNH e o **CRLV** na categoria CRLV.
-2. Preencha manualmente os dados de endereço na aba do termo.
-3. Confira os campos preenchidos, complete o que faltar e gere o termo.
-
-Observações:
-
-- O OCR (leitura de imagem/PDF escaneado) é feito no próprio navegador e pode levar de 10 a 40 segundos na primeira vez, pois baixa o leitor do CDN.
-- Os dados extraídos ficam limitados aos campos da categoria selecionada. Confira os resultados e complete manualmente o que não for identificado.
-- Se um dado não for encontrado, o campo fica vazio.
 
 ## Recursos
 
@@ -61,11 +29,9 @@ Observações:
 
 ## Privacidade
 
-Os dados e os arquivos enviados ficam apenas no navegador de quem usa o gerador. Nada é enviado para servidores e nenhum dado de cliente fica salvo neste repositório.
-
-A única conexão externa é o download das bibliotecas de leitura de PDF e OCR (pdf.js e Tesseract.js), hospedadas em CDN. Isso só acontece quando alguém envia um PDF ou uma foto.
+Os dados preenchidos nos formulários ficam apenas no navegador de quem usa o gerador (`localStorage`). Nada é enviado para servidores e nenhum dado de cliente fica salvo neste repositório.
 
 ## Rodar localmente
 
-Baixe o `index.html` e abra no navegador. Para `.docx` não precisa de internet; para PDF e foto é preciso conexão na primeira leitura.
+Baixe o `index.html` e abra no navegador.
 
