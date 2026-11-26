@@ -21,7 +21,7 @@ Gerador de termos em um único arquivo HTML. Funciona no navegador, sem instala�
 2. Escolha a aba do termo desejado.
 3. Preencha os dados.
 4. Clique em **Gerar Termo (Imprimir/Salvar PDF)**.
-5. Na janela de impressão, escolha **Salvar como PDF**.
+5. Na janela de impressão, desmarque **Cabeçalhos e rodapés** e escolha **Salvar como PDF**.
 
 ## Preencher automaticamente por documentos
 
