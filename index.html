@@ -179,13 +179,13 @@
         display: none;
         font-family: Arial, Helvetica, sans-serif;
         font-size: 12pt;
-        line-height: 1.5;
+        line-height: 1.4;
         color: #000;
     }
 
     .doc-header {
         text-align: center;
-        margin-bottom: 22px;
+        margin-bottom: 16px;
     }
 
     .doc-logo {
@@ -208,18 +208,18 @@
         font-size: 14pt;
         letter-spacing: .5px;
         text-transform: uppercase;
-        margin: 18px 0 22px;
+        margin: 14px 0 16px;
     }
 
     .print-area p {
-        margin: 0 0 12px;
+        margin: 0 0 9px;
         text-align: center;
     }
 
     .print-area p.vehicle-block { text-align: center; }
 
     .signature {
-        margin-top: 55px;
+        margin-top: 40px;
         text-align: center;
         page-break-inside: avoid;
     }
@@ -242,24 +242,24 @@
     }
 
     .witnesses {
-        margin-top: 40px;
+        margin-top: 28px;
         page-break-inside: avoid;
     }
 
     .witnesses p {
         text-align: center;
-        margin-bottom: 8px;
+        margin-bottom: 5px;
     }
 
     .doc-date {
-        margin-top: 35px;
+        margin-top: 18px;
         text-align: center;
     }
 
     .doc-date.left { text-align: center; }
 
     .doc-dates {
-        margin-top: 30px;
+        margin-top: 20px;
         text-align: center;
     }
 
@@ -360,7 +360,7 @@
             display: block !important;
             width: 210mm;
             min-height: 297mm;
-            padding: 1.5cm 2cm;
+            padding: 0.7cm 2cm 1cm;
         }
     }
 </style>
@@ -1647,7 +1647,8 @@
         }
 
         const tituloOriginal = document.title;
-        document.title = '';
+        const nome = String(dados.nome || '').trim().toUpperCase();
+        document.title = doc.label + (nome ? ' - ' + nome : '');
 
         window.print();
 
